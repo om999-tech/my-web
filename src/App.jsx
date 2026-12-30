@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+
 import Home from "./pages/Home";
-// import Services from "./pages/Services";
 import Download from "./pages/Download";
 import Products from "./pages/Products";
 import Contact from "./pages/Contact";
@@ -11,21 +12,37 @@ import ERP from "./pages/product/ERP";
 import Billing from "./pages/product/Billing";
 import MockTest from "./pages/product/MockTest";
 
+const basename = import.meta.env.PROD ? "/my-web" : "";
+
+/* start each page at the top when the route changes */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
+      <ScrollToTop />
       <Navbar />
+
       <Routes>
-        <Route path="/" element={<Home />} />
-        {/*<Route path="/services" element={<Services />} />*/}
-        <Route path="/products" element={<Products />} />
-        <Route path="/download" element={<Download />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/products/:id" element={<ProductDetails />} />
-        <Route path="/products/erp" element={<ERP />} />
-        <Route path="/products/billing" element={<Billing />} />
-        <Route path="/products/mocktest" element={<MockTest />} />
+        {/* DEFAULT HOME ROUTE (FIXED) */}
+        <Route index element={<Home />} />
+
+        <Route path="products" element={<Products />} />
+        <Route path="download" element={<Download />} />
+        <Route path="contact" element={<Contact />} />
+
+        <Route path="products/:id" element={<ProductDetails />} />
+        <Route path="products/erp" element={<ERP />} />
+        <Route path="products/billing" element={<Billing />} />
+        <Route path="products/mocktest" element={<MockTest />} />
       </Routes>
+
       <Footer />
     </BrowserRouter>
   );
